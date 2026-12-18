@@ -1,0 +1,14 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets">
+    <!-- Bandeau d'en-tête commun à toutes les pages -->
+    <header class="navbar">
+        <div class="navbar-content">
+            <h:link outcome="tasks" value="TASKBOARD" styleClass="brand"/>
+            <h:link outcome="tasks" value="HOME" styleClass="nav-link"/>
+            <h:link outcome="form" styleClass="nav-link">
+                <span class="nav-icon">+</span> NEW TASK
+            </h:link>
+        </div>
+    </header>
+</ui:composition>

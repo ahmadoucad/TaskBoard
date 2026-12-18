@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+<h:head>
+    <title>TaskBoard - New task</title>
+    <h:outputStylesheet library="css" name="style.css"/>
+</h:head>
+<h:body>
+    <ui:include src="/WEB-INF/header.xhtml"/>
+
+    <main>
+        <h1>New task</h1>
+
+        <!-- Formulaire lié à newTask, erreurs affichées à côté de chaque champ -->
+        <h:form id="taskForm" styleClass="card">
+            <div class="field">
+                <h:outputLabel for="name" value="Name"/>
+                <h:inputText id="name" value="#{newTask.name}"/>
+                <h:message for="name" styleClass="error"/>
+            </div>
+
+            <div class="field">
+                <h:outputLabel for="description" value="Description"/>
+                <h:inputTextarea id="description" value="#{newTask.description}" rows="5"/>
+                <h:message for="description" styleClass="error"/>
+            </div>
+
+            <div class="field">
+                <h:outputLabel for="status" value="Status"/>
+                <h:selectOneMenu id="status" value="#{newTask.status}">
+                    <f:selectItems value="#{newTask.statuses}" var="s"
+                                   itemLabel="#{s.label}" itemValue="#{s}"/>
+                </h:selectOneMenu>
+                <h:message for="status" styleClass="error"/>
+            </div>
+
+            <!-- Create : validation puis action ; Cancel : immediate, sans validation -->
+            <div class="actions">
+                <h:commandButton value="Create" action="#{newTask.create}" styleClass="btn primary"/>
+                <h:commandButton value="Cancel" action="tasks?faces-redirect=true"
+                                 immediate="true" styleClass="btn"/>
+            </div>
+        </h:form>
+    </main>
+
+    <ui:include src="/WEB-INF/footer.xhtml"/>
+</h:body>
+</html>

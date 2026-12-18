@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+<h:head>
+    <title>TaskBoard - Home</title>
+    <h:outputStylesheet library="css" name="style.css"/>
+</h:head>
+<h:body>
+    <ui:include src="/WEB-INF/header.xhtml"/>
+
+    <main>
+        <h1>My tasks</h1>
+
+        <!-- Trois colonnes, une par statut -->
+        <div class="board">
+            <section class="column todo">
+                <h2>To do (#{taskList.todoTasks.size()})</h2>
+                <ul>
+                    <ui:repeat var="task" value="#{taskList.todoTasks}">
+                        <li>
+                            <h:link outcome="details" value="#{task.name}">
+                                <f:param name="id" value="#{task.id}"/>
+                            </h:link>
+                        </li>
+                    </ui:repeat>
+                </ul>
+            </section>
+
+            <section class="column doing">
+                <h2>In progress (#{taskList.doingTasks.size()})</h2>
+                <ul>
+                    <ui:repeat var="task" value="#{taskList.doingTasks}">
+                        <li>
+                            <h:link outcome="details" value="#{task.name}">
+                                <f:param name="id" value="#{task.id}"/>
+                            </h:link>
+                        </li>
+                    </ui:repeat>
+                </ul>
+            </section>
+
+            <section class="column done">
+                <h2>Done (#{taskList.doneTasks.size()})</h2>
+                <ul>
+                    <ui:repeat var="task" value="#{taskList.doneTasks}">
+                        <li>
+                            <h:link outcome="details" value="#{task.name}">
+                                <f:param name="id" value="#{task.id}"/>
+                            </h:link>
+                        </li>
+                    </ui:repeat>
+                </ul>
+            </section>
+        </div>
+    </main>
+
+    <ui:include src="/WEB-INF/footer.xhtml"/>
+</h:body>
+</html>

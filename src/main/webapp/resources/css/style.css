@@ -1,0 +1,274 @@
+:root {
+  /* Couleurs principales */
+  --color-primary: #0052cc;
+  --color-danger: #de350b;
+  --color-white: #ffffff;
+  --color-text: #172b4d;
+  --color-muted: #6b778c;
+
+  /* Couleurs des statuts */
+  --color-todo: #6b778c;
+  --color-doing: #ff991f;
+  --color-done: #36b37e;
+
+  /* Fond de page */
+  --page-bg: #f4f5f7;
+
+  /* Bandeau et pied de page (comme dans le sujet) */
+  --navbar-bg: #212529;
+  --navbar-link: rgba(255, 255, 255, 0.55);
+  --navbar-link-hover: rgba(255, 255, 255, 0.75);
+  --footer-bg: #f0f0f0;
+  --footer-border: #555555;
+  --footer-text: #212529;
+
+  /* Kanban */
+  --column-bg: #ebecf0;
+  --card-bg: var(--color-white);
+  --card-shadow: rgba(0, 0, 0, 0.15);
+
+  /* Formulaire */
+  --form-bg: var(--color-white);
+  --form-border: #c1c7d0;
+  --form-max-width: 520px;
+
+  /* Boutons */
+  --btn-bg: #dfe1e6;
+
+  /* Erreur */
+  --error-bg: #ffebe6;
+  --error-color: var(--color-danger);
+
+  /* Typographie */
+  --font-family: Arial, sans-serif;
+  --font-size-sm: 13px;
+  --font-size-md: 16px;
+  --font-size-lg: 20px;
+
+  /* Espacements */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 24px;
+
+  /* Dimensions */
+  --content-max-width: 1100px;
+
+  /* Bordures */
+  --border-radius: 6px;
+  --border-radius-sm: 4px;
+  --border-width-lg: 4px;
+}
+
+/* Mise en page générale : le pied de page reste en bas */
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: var(--font-family);
+  background: var(--page-bg);
+  color: var(--color-text);
+}
+
+/* Contenu central, largeur limitée */
+main {
+  flex: 1; /* Occupe la hauteur restante */
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin: 0 auto; /* Centrage horizontal */
+  padding: 0 var(--spacing-xl);
+  box-sizing: border-box;
+}
+
+/* Bandeau d'en-tête noir */
+.navbar {
+  background: var(--navbar-bg);
+}
+
+/* Contenu du bandeau, aligné sur le contenu de la page */
+.navbar-content {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: var(--spacing-md) var(--spacing-xl);
+  box-sizing: border-box;
+}
+
+/* Nom de l'application */
+.brand {
+  color: var(--color-white);
+  font-size: var(--font-size-lg);
+  text-decoration: none; /* Supprime le soulignement des liens */
+}
+
+/* Liens de navigation */
+.nav-link {
+  color: var(--navbar-link);
+  text-decoration: none;
+}
+
+/* Changement de couleur au survol */
+.nav-link:hover {
+  color: var(--navbar-link-hover);
+}
+
+/* Rond "+" devant NEW TASK */
+.nav-icon {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: var(--font-size-md);
+  height: var(--font-size-md);
+  border-radius: 50%;
+  background: var(--navbar-link);
+  color: var(--navbar-bg);
+  font-weight: bold;
+  font-size: var(--font-size-sm);
+}
+
+/* Pied de page gris clair avec une bordure en haut */
+.footer {
+  padding: var(--spacing-lg);
+  border-top: 1px solid var(--footer-border);
+  background: var(--footer-bg);
+  text-align: center;
+  font-size: var(--font-size-sm);
+  color: var(--footer-text);
+}
+
+/* Tableau Kanban : 3 colonnes de même largeur */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-lg);
+}
+
+/* Style de chaque colonne */
+.column {
+  padding: var(--spacing-md);
+  border-top: var(--border-width-lg) solid; /* Barre de couleur selon le statut */
+  border-radius: var(--border-radius);
+  background: var(--column-bg);
+}
+
+/* Couleur de la barre selon le statut */
+.column.todo { border-color: var(--color-todo); }
+.column.doing { border-color: var(--color-doing); }
+.column.done { border-color: var(--color-done); }
+
+/* Titre de chaque colonne */
+.column h2 {
+  margin: 0 0 var(--spacing-sm);
+  font-size: var(--font-size-md);
+}
+
+/* Liste des tâches sans puces */
+.column ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Carte d'une tâche */
+.column li {
+  margin-bottom: var(--spacing-sm);
+  padding: var(--spacing-md);
+  border-radius: var(--border-radius-sm);
+  background: var(--card-bg);
+  box-shadow: 0 1px 2px var(--card-shadow); /* Légère ombre pour un effet relief */
+}
+
+/* Lien vers le détail de la tâche */
+.column li a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+/* Changement de couleur au survol */
+.column li a:hover {
+  color: var(--color-primary);
+}
+
+/* Carte contenant un formulaire */
+.card {
+  max-width: var(--form-max-width);
+  padding: var(--spacing-xl);
+  border-radius: var(--border-radius);
+  background: var(--form-bg);
+  box-shadow: 0 1px 3px var(--card-shadow);
+}
+
+/* Un champ : label au-dessus de la saisie */
+.field {
+  display: flex;
+  flex-direction: column; /* Label et champ empilés */
+  margin-bottom: var(--spacing-lg);
+}
+
+/* Labels des champs */
+.field label {
+  margin-bottom: var(--spacing-xs);
+  font-weight: bold;
+}
+
+/* Style commun des input, textarea et select */
+.field input, .field textarea, .field select {
+  padding: var(--spacing-sm);
+  border: 1px solid var(--form-border);
+  border-radius: var(--border-radius-sm);
+  font: inherit;
+}
+
+/* Identifiant de la tâche */
+.task-id {
+  margin-top: 0;
+  color: var(--color-muted);
+}
+
+/* Conteneur des boutons d'action */
+.actions {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+/* Bouton par défaut (Cancel) */
+.btn {
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border: none;
+  border-radius: var(--border-radius-sm);
+  background: var(--btn-bg);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Bouton principal (Create, Save) */
+.btn.primary {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+/* Bouton de suppression */
+.btn.danger {
+  background: var(--color-danger);
+  color: var(--color-white);
+}
+
+/* Message d'erreur à côté d'un champ */
+.error {
+  margin-top: var(--spacing-xs);
+  font-size: var(--font-size-sm);
+  color: var(--error-color);
+}
+
+/* Bloc d'erreur global avec fond rouge clair et bordure gauche rouge */
+.error-box {
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-left: var(--border-width-lg) solid var(--error-color);
+  background: var(--error-bg);
+  list-style: none;
+  color: var(--error-color);
+}

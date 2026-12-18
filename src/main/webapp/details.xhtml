@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+
+<!-- Récupération de l'id dans l'URL puis chargement de la tâche -->
+<f:metadata>
+    <f:viewParam name="id" value="#{detailedTask.id}"/>
+    <f:viewAction action="#{detailedTask.onload}"/>
+</f:metadata>
+
+<h:head>
+    <title>TaskBoard - Task details</title>
+    <h:outputStylesheet library="css" name="style.css"/>
+</h:head>
+<h:body>
+    <ui:include src="/WEB-INF/header.xhtml"/>
+
+    <main>
+        <h1>Task details</h1>
+
+        <!-- Erreurs globales : tâche inexistante ou supprimée -->
+        <h:messages globalOnly="true" styleClass="error-box"/>
+
+        <!-- Formulaire pré-rempli, affiché seulement si la tâche existe -->
+        <h:form id="detailForm" styleClass="card" rendered="#{detailedTask.found}">
+            <p class="task-id">Task id: #{detailedTask.taskId}</p>
+
+            <div class="field">
+                <h:outputLabel for="name" value="Name"/>
+                <h:inputText id="name" value="#{detailedTask.name}"/>
+                <h:message for="name" styleClass="error"/>
+            </div>
+
+            <div class="field">
+                <h:outputLabel for="description" value="Description"/>
+                <h:inputTextarea id="description" value="#{detailedTask.description}" rows="5"/>
+                <h:message for="description" styleClass="error"/>
+            </div>
+
+            <div class="field">
+                <h:outputLabel for="status" value="Status"/>
+                <h:selectOneMenu id="status" value="#{detailedTask.status}">
+                    <f:selectItems value="#{detailedTask.statuses}" var="s"
+                                   itemLabel="#{s.label}" itemValue="#{s}"/>
+                </h:selectOneMenu>
+                <h:message for="status" styleClass="error"/>
+            </div>
+
+            <!-- Save : validation ; Delete et Cancel : immediate -->
+            <div class="actions">
+                <h:commandButton value="Save" action="#{detailedTask.update}" styleClass="btn primary"/>
+                <h:commandButton value="Delete" action="#{detailedTask.delete}"
+                                 immediate="true" styleClass="btn danger"/>
+                <h:commandButton value="Cancel" action="tasks?faces-redirect=true"
+                                 immediate="true" styleClass="btn"/>
+            </div>
+        </h:form>
+
+        <h:link outcome="tasks" value="Back to the task list" rendered="#{not detailedTask.found}"/>
+    </main>
+
+    <ui:include src="/WEB-INF/footer.xhtml"/>
+</h:body>
+</html>
